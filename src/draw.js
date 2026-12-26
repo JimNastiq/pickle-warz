@@ -40,7 +40,7 @@ const loadImg=(src,f)=>{const im=new Image;im.onload=()=>{f(im);if(scr!=='game'&
 loadImg('@@ITEMS@@',im=>{for(const n in ITM.m){const M=ITM.m[n];let src=null;ITM.c[n]=[1,2,4,8].map(d=>{const v=document.createElement('canvas');v.width=max(1,round(M[2]/d));v.height=max(1,round(M[3]/d));const c=v.getContext('2d');c.imageSmoothingQuality='high';src?c.drawImage(src,0,0,v.width,v.height):c.drawImage(im,M[0],M[1],M[2],M[3],0,0,M[2],M[3]);return src=v})}
  for(const n in WD)if(ITM.m[n])WD[n]=c=>drawItem(c,n,SIZE[n]||31);WD.petanque=c=>drawItem(c,'boule',29);ITM.ok=1});
 for(const[n,d]of Object.entries({cornichon:'@@P_CORNICHON@@',radis:'@@P_RADIS@@',tomate:'@@P_TOMATE@@',champignon:'@@P_CHAMPIGNON@@',oignon:'@@P_OIGNON@@',olive:'@@P_OLIVE@@'}))loadImg(d,im=>persoOk(n,im));
-loadImg('@@BG_PRINTEMPS@@',im=>BG.printemps=im);loadImg('@@SOL_PRINTEMPS@@',im=>TEX.printemps=im);
+for(const[s,b,t]of[['printemps','@@BG_PRINTEMPS@@','@@SOL_PRINTEMPS@@'],['ete','@@BG_ETE@@','@@SOL_ETE@@'],['automne','@@BG_AUTOMNE@@','@@SOL_AUTOMNE@@'],['hiver','@@BG_HIVER@@','@@SOL_HIVER@@']]){loadImg(b,im=>BG[s]=im);loadImg(t,im=>TEX[s]=im)}
 function icon(id,size=52){const cv=document.createElement('canvas'),d=2;cv.width=cv.height=size*d;const c=cv.getContext('2d');c.scale(d*size/36,d*size/36);c.translate(18,18);(WD[id]||WD.moutarde)(c);return cv}
 /* Planche peinte : [x cellule, y cellule, x corps, y pieds, x tête, y tête] */
 const SPR={f:[[0,0,124,483,143,100],[256,0,380,483,400,100],[512,0,634,481,655,102],[768,0,888,481,910,100],[0,512,129,980,147,590],[256,512,381,997,400,614],[512,512,625,996,636,626],[768,512,890,994,925,674]],

@@ -31,5 +31,3 @@ for k,(n,i) in enumerate(IT.items()):
  s=min(1,(C-8)/max(i.size));j=i.resize((round(i.width*s),round(i.height*s)),Image.LANCZOS) if s<1 else i
  x,y=k%cols*C+4,k//cols*C+4;at.paste(j,(x,y));M[n]=[x,y,j.width,j.height]+([round(v*s) for v in HM[n]] if n in HM else [])
 at.save('src/assets/items.webp',quality=88,alpha_quality=92,method=6);json.dump(M,open('src/assets/items.json','w'));
-d=Image.open(U+'decor-printemps.jpg').convert('RGB');E.Color(d).enhance(1.35).save('src/assets/bg_printemps.webp',quality=82,method=6)
-s=Image.open(U+'sol-printemps.jpg').convert('RGB').resize((768,768),Image.LANCZOS);E.Color(E.Brightness(s).enhance(1.35)).enhance(1.05).save('src/assets/sol_printemps.webp',quality=80,method=6)

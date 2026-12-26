@@ -27,7 +27,8 @@ Ouvrir l'adresse dans Safari, puis **Partager > Sur l'écran d'accueil**.
 | `src/habillage.css` | bois, papier et couvercles de l'interface |
 | `tools/boutons.py` | peint ces matières (Playwright) |
 | `tools/personnages.py` | prépare les planches de personnages |
-| `tools/decoupe.py` | découpe les planches d'armes, chapeaux, décor et sol (Pillow et NumPy) |
+| `tools/decoupe.py` | découpe les planches d'armes et de chapeaux (Pillow et NumPy) |
+| `tools/decors.py` | décors et sols des saisons |
 
 `index.html` et `sw.js` sont produits par `python3 tools/build.py`. Modifie `src/`, puis relance la commande.
 

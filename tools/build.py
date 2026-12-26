@@ -6,7 +6,7 @@ import base64,hashlib,os
 b=lambda p:base64.b64encode(open('src/assets/'+p,'rb').read()).decode()
 js='\n'.join(open('src/'+f+'.js').read() for f in('data','audio','draw','engine','ui'))
 h=open('src/page.html').read().replace('@@JS@@',js)
-for k,v in ({'ITEMS_JSON':open('src/assets/items.json').read(),'ITEMS':b('items.webp'),'BG_PRINTEMPS':b('bg_printemps.webp'),'SOL_PRINTEMPS':b('sol_printemps.webp'),'CHANGO':b('fonts/chango.woff2'),'GRAND':b('fonts/grandstander.woff2')}|{'P_'+n.upper():b('perso_'+n+'.webp') for n in('cornichon','radis','tomate','champignon','oignon','olive')}|{'MATIERES':open('src/assets/matieres.css').read(),'HABILLAGE':open('src/habillage.css').read()}).items():h=h.replace('@@'+k+'@@',v)
+for k,v in ({'ITEMS_JSON':open('src/assets/items.json').read(),'ITEMS':b('items.webp'),'CHANGO':b('fonts/chango.woff2'),'GRAND':b('fonts/grandstander.woff2')}|{'P_'+n.upper():b('perso_'+n+'.webp') for n in('cornichon','radis','tomate','champignon','oignon','olive')}|{k+'_'+s.upper():b(k.lower()+'_'+s+'.webp') for k in('BG','SOL') for s in('printemps','ete','automne','hiver')}|{'MATIERES':open('src/assets/matieres.css').read(),'HABILLAGE':open('src/habillage.css').read()}).items():h=h.replace('@@'+k+'@@',v)
 SITE='''<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">

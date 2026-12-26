@@ -3,11 +3,11 @@ let G=null;
 const INK='#1c2a14';
 const FAM={
  cornichon:{n:'Cornichons',c:'#93a52a',c2:'#6b7a1c',pitch:1.75,rate:1.25,start:['Je suis aigre, et je suis prêt.','Un cornichon, ça ne recule pas. Ça roule.','Poussez-vous, je vais croquer.']},
- radis:{n:'Radis',c:'#e8437c',c2:'#b52458',pitch:2,rate:1.4,start:['J’ai plus un radis, mais j’ai des munitions !','Ça va piquer un peu.','Je sors de terre pour ça, moi ?']},
- tomate:{n:'Tomates cerises',c:'#e8402c',c2:'#b3241a',pitch:1.45,rate:1.2,start:['Je vois rouge !','Fruit ou légume, je t’écrase pareil.','Attention, je suis bien mûre.']},
- champignon:{n:'Champignons',c:'#b5713c',c2:'#82481f',pitch:.55,rate:.95,start:['Moi je pousse, toi tu tombes.','J’ai le pied ferme.','Je suis comestible, mais pas gentil.']},
- oignon:{n:'Oignons grelots',c:'#f4ecd6',c2:'#d3bf92',pitch:1.15,rate:1.1,start:['Prépare tes mouchoirs.','Je vais te faire pleurer, mon grand.','J’ai plusieurs couches de rancune.']},
- olive:{n:'Olives',c:'#a3a53a',c2:'#72751f',pitch:.85,rate:1.15,start:['Dénoyautée, donc sans cœur.','Ça va baigner dans l’huile.','L’apéro commence.']}
+ radis:{n:'Radis',c:'#e8437c',c2:'#a82750',pitch:2,rate:1.4,start:['J’ai plus un radis, mais j’ai des munitions !','Ça va piquer un peu.','Je sors de terre pour ça, moi ?']},
+ tomate:{n:'Tomates cerises',c:'#e8402c',c2:'#a92a18',pitch:1.45,rate:1.2,start:['Je vois rouge !','Fruit ou légume, je t’écrase pareil.','Attention, je suis bien mûre.']},
+ champignon:{n:'Champignons',c:'#b5713c',c2:'#c9a873',pitch:.55,rate:.95,start:['Moi je pousse, toi tu tombes.','J’ai le pied ferme.','Je suis comestible, mais pas gentil.']},
+ oignon:{n:'Oignons grelots',c:'#f4ecd6',c2:'#dcd2a4',pitch:1.15,rate:1.1,start:['Prépare tes mouchoirs.','Je vais te faire pleurer, mon grand.','J’ai plusieurs couches de rancune.']},
+ olive:{n:'Olives',c:'#a3a53a',c2:'#76791f',pitch:.85,rate:1.15,start:['Dénoyautée, donc sans cœur.','Ça va baigner dans l’huile.','L’apéro commence.']}
 };
 const SAY={
  start:['C’est à bibi !','On va mettre du croquant.','Chaud devant !','Regardez bien, ça va être nul.','J’ai un plan. Il est mauvais.'],

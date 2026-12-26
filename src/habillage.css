@@ -1,0 +1,41 @@
+/* Les petits boutons prennent les matières sans clous (…nu). */
+/* Habillage peint : planches clouées pour naviguer, papier d'étiquette pour lire, couvercles de bocal pour agir. Chargé en dernier. */
+:root{--ink:#2a1c10;--creme:#fff4d8}
+button{border:1px solid transparent;border-image:var(--bois) 48 fill/17px stretch;background:none;border-radius:12px;box-shadow:none;color:var(--creme);text-shadow:0 2px 0 var(--ink),0 0 4px var(--ink);padding:9px 16px 13px;filter:drop-shadow(0 3px 2px #1a0f0655)}
+button:active,button.on:active{transform:translateY(3px) scale(.985);box-shadow:none;filter:brightness(.9)}
+button[disabled]{opacity:1;box-shadow:none;filter:grayscale(.75) brightness(.92);color:#e9dcc2}
+button.big{border-image-source:var(--moutarde);background:none;color:var(--ink);text-shadow:0 1px 0 #ffeea8;border-image-width:20px;min-height:64px;padding-bottom:15px;font-size:20px}
+button.go{border-image-source:var(--vert);background:none;color:var(--creme);text-shadow:0 2px 0 #1f3207,0 0 5px #1f3207}
+.menu{gap:8px 9px}.menu .mid{background:none;font-size:15.5px;min-height:58px;padding-bottom:13px}.menu .sm{border-image-source:var(--clair);color:var(--ink);text-shadow:0 1px 0 #fff0c8;min-height:52px}
+#home h1{color:var(--creme);filter:drop-shadow(0 7px 0 #2a1c1088)}#home h1 small{color:#ffd546}
+#panel{background:var(--mur) 0 0/240px 240px,var(--bg,#4a6b3a);background-attachment:local}
+.bar h2{color:var(--creme);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}.bar button{padding:7px 15px 11px}
+.coin{background:none;border:1px solid transparent;border-image:var(--clair) 48 fill/15px stretch;color:var(--ink);padding:9px 15px 13px;border-radius:0}.coin::before{background:#8a5a22}
+.card{background:none;border:1px solid transparent;border-image:var(--papier) 56 fill/27px stretch;box-shadow:none;border-radius:0;padding:24px 24px 26px;filter:drop-shadow(0 5px 4px #1a0f0655)}
+.it{background:none;border:1px solid transparent;border-image:var(--papier) 56 fill/23px stretch;border-radius:0;padding:15px 15px 16px 17px}.it button{border-image-source:var(--moutarde);background:none;color:var(--ink);text-shadow:0 1px 0 #ffeea8;padding:7px 14px 11px}.it button[disabled]{color:#4b4439;text-shadow:none}
+.tabs{gap:5px}.tabs button{padding:8px 1px 12px;font-size:14px}.tabs .on{background:none;border-image-source:var(--moutarde);color:var(--ink);text-shadow:0 1px 0 #ffeea8}
+.row{gap:6px}.row button{border-image-source:var(--clair);color:var(--ink);text-shadow:0 1px 0 #fff0c8;padding:7px 13px 11px}.row .on{background:none;border-image-source:var(--vert);color:var(--creme);text-shadow:0 2px 0 #1f3207,0 0 5px #1f3207}
+.row button canvas{width:34px;height:34px;margin:-4px 5px -4px -4px;vertical-align:middle}
+.tags span{background:#6b4a22;color:var(--creme);border-radius:5px}
+.shelf{border:0;box-shadow:none;margin:0 -6px 22px;padding:0 14px 24px;position:relative}.shelf::after{content:'';position:absolute;left:0;right:0;bottom:0;height:34px;border:1px solid transparent;border-image:var(--etagere) 26 fill/11px stretch;filter:drop-shadow(0 7px 4px #1a0f0688)}
+.jar,.jar[disabled],.jar:active{border:0;border-image:none;padding:0;filter:none;text-shadow:none;z-index:1}
+input[type=text]{border:2px solid #8a6a34;border-radius:7px;background:#fffaf0;box-shadow:inset 0 2px 4px #8a6a3440}
+#pause{padding:0 0 4px;width:46px;min-height:46px;border-image-width:15px}#pause i{border-color:var(--creme);filter:drop-shadow(0 1px 1px var(--ink))}
+.tb{height:21px;border-color:var(--ink);border-radius:6px;background:#3b2817c8}.tb i{box-shadow:inset 0 5px 0 #ffffff40,inset 0 -4px 0 #00000030}
+#time{background:none;border:1px solid transparent;border-image:var(--bois) 48 fill/15px stretch;color:var(--creme);text-shadow:0 2px 0 var(--ink),0 0 4px var(--ink);height:47px;line-height:41px}#time.hot{background:none;color:#ffd546}
+#wind{background:none;border:1px solid transparent;border-image:var(--clair) 48 fill/15px stretch;height:47px;padding-top:5px}#wind canvas{bottom:6px;height:20px;left:5px;width:calc(100% - 10px)}
+#pad{gap:0}#pad button,#act button{background:none}#pad button{border-image:none;background:var(--couvcreme) center/100% 100%;border-radius:50%;width:56px;height:56px;margin:-2px -1px}#pad svg{fill:#5b3a17;margin-bottom:3px}
+#pad button:active,#fire:active{transform:translateY(3px) scale(.96)}
+#fire,#fire.mou{border-image:none;border:0;background:var(--couvrouge) center/100% 100%!important;box-shadow:none;color:var(--creme);text-shadow:0 3px 0 #5c0f09,0 0 6px #5c0f09;height:112px;width:112px;margin:0 -4px -4px;padding-bottom:9px!important}#fire.mou{background-image:var(--couvvert)!important;text-shadow:0 3px 0 #1f3207,0 0 6px #1f3207}
+#act{gap:6px 8px}#act #jump{border-image-source:var(--clair);color:var(--ink);text-shadow:0 1px 0 #fff0c8;padding-bottom:5px;height:54px}#act #arm{height:62px;padding:0 14px 6px 9px!important;border-image-width:19px}#arm canvas{width:48px;height:48px}#act #fuse{background:none!important;border-image-source:var(--moutarde);color:var(--ink);text-shadow:none;padding-bottom:4px;height:44px;border-image-width:14px}
+#toast{background:none;border:1px solid transparent;border-image:var(--papier) 56 fill/22px stretch;color:var(--ink);border-radius:0;padding:15px 22px 15px}
+#sheet{background:var(--mur) 0 0/240px 240px,#6e4522;border-color:var(--ink);border-width:4px 0 0;border-radius:18px 18px 0 0;box-shadow:inset 0 4px 0 #b97a45}#sheet .bar button{color:var(--creme)}
+#grid{gap:6px}#grid button{background:none;border-image:var(--clair) 48 fill/16px stretch;box-shadow:none;color:var(--ink);text-shadow:0 1px 0 #fff0c8;padding:7px 5px 14px;min-height:100px;filter:none}#grid .on{background:none;border-image-source:var(--moutarde)}#grid i{background:#a81f15;color:var(--creme);text-shadow:none;right:1px;top:0;border:2px solid var(--ink)}
+#modal{background:#1a0f06a8}#modal .card{padding:30px 28px 30px}#modal .col{gap:6px}
+.st svg{fill:#dcc896}
+@media(orientation:landscape) and (max-height:560px){.menu{gap:5px 7px}.menu .big{min-height:58px}#pad{gap:0 2px}}
+@media(max-width:359px){.menu .sm{font-size:13px;padding-inline:3px}.menu .mid{font-size:13.5px}.tabs button{font-size:13px}}
+/* petits formats : bois sans clous */
+.tabs button,.bar button,#pause,#time{border-image-source:var(--boisnu)}.tabs .on,.it button,#act #fuse{border-image-source:var(--moutardenu)}.coin,.row button,#wind,#act #jump{border-image-source:var(--clairnu)}.row .on{border-image-source:var(--vertnu)}
+.bar h2{font-size:clamp(19px,5.9vw,25px);white-space:nowrap}
+#hud button{filter:none}

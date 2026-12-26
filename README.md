@@ -24,6 +24,9 @@ Ouvrir l'adresse dans Safari, puis **Partager > Sur l'écran d'accueil**.
 | `src/` | code du jeu et images prêtes à l'emploi |
 | `art/` | planches d'origine |
 | `tools/build.py` | assemble `index.html` et `sw.js` |
+| `src/habillage.css` | bois, papier et couvercles de l'interface |
+| `tools/boutons.py` | peint ces matières (Playwright) |
+| `tools/personnages.py` | prépare les planches de personnages |
 | `tools/decoupe.py` | découpe les planches d'armes, chapeaux, décor et sol (Pillow et NumPy) |
 
 `index.html` et `sw.js` sont produits par `python3 tools/build.py`. Modifie `src/`, puis relance la commande.

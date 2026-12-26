@@ -39,19 +39,22 @@ function drawHat(c,h,wide){const n='h_'+h,M=ITM.m[n],k=wide/M[6];blit(c,n,-M[4]*
 const loadImg=(src,f)=>{const im=new Image;im.onload=()=>{f(im);if(scr!=='game'&&scr!=='home')go(scr)};im.src='data:image/webp;base64,'+src};
 loadImg('@@ITEMS@@',im=>{for(const n in ITM.m){const M=ITM.m[n];let src=null;ITM.c[n]=[1,2,4,8].map(d=>{const v=document.createElement('canvas');v.width=max(1,round(M[2]/d));v.height=max(1,round(M[3]/d));const c=v.getContext('2d');c.imageSmoothingQuality='high';src?c.drawImage(src,0,0,v.width,v.height):c.drawImage(im,M[0],M[1],M[2],M[3],0,0,M[2],M[3]);return src=v})}
  for(const n in WD)if(ITM.m[n])WD[n]=c=>drawItem(c,n,SIZE[n]||31);WD.petanque=c=>drawItem(c,'boule',29);ITM.ok=1});
+for(const[n,d]of Object.entries({cornichon:'@@P_CORNICHON@@',radis:'@@P_RADIS@@',tomate:'@@P_TOMATE@@',champignon:'@@P_CHAMPIGNON@@',oignon:'@@P_OIGNON@@',olive:'@@P_OLIVE@@'}))loadImg(d,im=>persoOk(n,im));
 loadImg('@@BG_PRINTEMPS@@',im=>BG.printemps=im);loadImg('@@SOL_PRINTEMPS@@',im=>TEX.printemps=im);
 function icon(id,size=52){const cv=document.createElement('canvas'),d=2;cv.width=cv.height=size*d;const c=cv.getContext('2d');c.scale(d*size/36,d*size/36);c.translate(18,18);(WD[id]||WD.moutarde)(c);return cv}
 /* Planche peinte : [x cellule, y cellule, x corps, y pieds, x tête, y tête] */
-const SPR={fam:'cornichon',ok:0,mip:[],f:[[0,0,124,483,143,100],[256,0,380,483,400,100],[512,0,634,481,655,102],[768,0,888,481,910,100],[0,512,129,980,147,590],[256,512,381,997,400,614],[512,512,625,996,636,626],[768,512,890,994,925,674]]};
-{const im=new Image;im.onload=()=>{let w=1024,src=im;for(let i=0;i<4;i++){const v=document.createElement('canvas');v.width=v.height=w;const c=v.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(src,0,0,w,w);SPR.mip.push(v);src=v;w/=2}SPR.ok=1;if(scr!=='game'&&scr!=='home')go(scr)};im.src='data:image/webp;base64,@@SHEET@@'}
-function drawSprite(c,n){const q=.09,F=SPR.f[n],m=c.getTransform(),px=hypot(m.a,m.b)*q;let i=0;while(i<3&&px<.55/2**i)i++;const d=2**i;
- c.imageSmoothingQuality='high';c.drawImage(SPR.mip[i],F[0]/d,F[1]/d,256/d,512/d,(F[0]-F[2])*q,(F[1]-F[3])*q,256*q,512*q);return[(F[4]-F[2])*q,(F[5]-F[3])*q]}
+const SPR={f:[[0,0,124,483,143,100],[256,0,380,483,400,100],[512,0,634,481,655,102],[768,0,888,481,910,100],[0,512,129,980,147,590],[256,512,381,997,400,614],[512,512,625,996,636,626],[768,512,890,994,925,674]],
+ /* hauteur du chapeau par rapport au cornichon, en pixels de planche */ dy:{cornichon:0,olive:8,champignon:-8,tomate:112,radis:108,oignon:48},mip:{}};
+const mips=src=>{const l=[];let w=1024;for(let i=0;i<4;i++){const v=document.createElement('canvas');v.width=v.height=w;const c=v.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(src,0,0,w,w);l.push(v);src=v;w/=2}return l};
+const persoOk=(n,im)=>{SPR.mip[n]=mips(im);if(n==='radis'){/* le Colonel : même planche, peau noire */const v=document.createElement('canvas');v.width=v.height=1024;const c=v.getContext('2d',{willReadFrequently:true});c.drawImage(im,0,0);const D=c.getImageData(0,0,1024,1024),d=D.data;for(let i=0;i<d.length;i+=4){const R=d[i],V=d[i+1],B=d[i+2];if(R>V*1.5&&B>V*1.02){const l=(R+V+B)/3;d[i]=l*.62;d[i+1]=l*.46;d[i+2]=l*.68}}c.putImageData(D,0,0);SPR.mip.radisnoir=mips(v)}};
+function drawSprite(c,n,fam,tint){const M=SPR.mip[tint&&SPR.mip[fam+'noir']?fam+'noir':fam];const q=.09,F=SPR.f[n],m=c.getTransform(),px=hypot(m.a,m.b)*q;let i=0;while(i<3&&px<.55/2**i)i++;const d=2**i;
+ c.imageSmoothingQuality='high';c.drawImage(M[i],F[0]/d,F[1]/d,256/d,512/d,(F[0]-F[2])*q,(F[1]-F[3])*q,256*q,512*q);return[(F[4]-F[2])*q,(F[5]+SPR.dy[fam]-F[3])*q]}
 /* Personnage : pieds à y=+9, debout vers le haut */
 function drawFighter(c,o){
  const{fam,t=0,face=1,look=0,walk=0,talk=0,sq=0,mood='',hat='',blink=0,k=1,air=0,tint=0}=o,F=tint?{...FAM[fam],c:'#4b3a4e',c2:'#2d2130'}:FAM[fam];
  c.save();c.scale(k,k);c.translate(0,9);c.scale(face*(1+sq*.35),1-sq*.35);
- const spr=SPR.ok&&fam===SPR.fam,br=spr?0:sin(t*.07)*.5;let ey=-19,ex=2.2,es=4.6,hy=-31;
- if(spr){const n=mood==='ko'?7:mood==='peur'?6:talk?(t%14<8?5:0):mood==='joie'?(t%40<26?5:0):air?4:walk>.2?(t%16<8?2:0):blink?1:0;c.scale(1,1+sin(t*.07)*.012);if(walk>.2)c.translate(0,t%16<8?-1:0);const h=drawSprite(c,n);c.translate(h[0],0);c.scale(.82,.82);hy=h[1]/.82}
+ const spr=!!SPR.mip[fam],br=spr?0:sin(t*.07)*.5;let ey=-19,ex=2.2,es=4.6,hy=-31;
+ if(spr){const n=mood==='ko'?7:mood==='peur'?6:talk?(t%14<8?5:0):mood==='joie'?(t%40<26?5:0):air?4:walk>.2?(t%16<8?2:0):blink?1:0;c.scale(1,1+sin(t*.07)*.012);if(walk>.2)c.translate(0,t%16<8?-1:0);const h=drawSprite(c,n,fam,tint);c.translate(h[0],0);c.scale(.82,.82);hy=h[1]/.82}
  else{
  for(const s of[-1,1]){const w=walk?sin(t*.45+(s>0?PI:0)):0;sh(c,F.c2,el(s*4+w*3,-1.6-max(0,cos(t*.45+(s>0?PI:0)))*walk*2.5,3.6,2.1),1.2)}
  c.translate(0,-2);c.rotate(sin(t*.45)*.06*walk);
@@ -94,11 +97,12 @@ function drawFighter(c,o){
   if(hat==='casserole'){sh(c,'#9fb0b8',rr(-9,-7,18,10,2));ln(c,INK,4,-9,-1,-18,-3);ln(c,'#9fb0b8',2,-9,-1,-17.5,-3)}
   if(hat==='couronne')sh(c,'#ffd34a',poly(-7.5,3,-8.5,-7,-4,-3,.5,-9,5,-3,9,-7,8,3))}
  c.restore()}
-function drawJar(c,fam,k=1,o={}){c.save();c.scale(k,k);
- if(fam)c.save(),c.beginPath(),c.roundRect(-13,-30,26,36,5),c.fillStyle='#e6f3b4',c.fill(),c.clip(),drawFighter(c,{fam,mood:o.mood||'ko',k:.8,t:o.t||0,tint:o.tint}),c.fillStyle='#c7d64a66',c.fillRect(-14,-24,28,32),c.restore();
- else if(!o.open)sh(c,'#e9f6f2aa',rr(-13,-30,26,36,5),0);
- c.beginPath();c.roundRect(-13,-30,26,36,5);c.lineWidth=2;c.strokeStyle=INK;c.stroke();ln(c,'#ffffffcc',2.4,-9,-24,-9,-8);if(o.open){sh(c,'#f2faf0',rr(-12,-33,24,4,2),2);c.restore();return}
- sh(c,o.lid||'#e8402c',rr(-14,-36,28,7,2),1.8);for(let i=-9;i<12;i+=6)ln(c,'#00000033',1,i,-34.5,i,-30.5);c.restore()}
+function drawJar(c,fam,k=1,o={}){c.save();c.scale(k,k);const G2=(x0,y0,x1,y1,...a)=>{const g=c.createLinearGradient(x0,y0,x1,y1);a.forEach(([p,q])=>g.addColorStop(p,q));return g},body=()=>{c.beginPath();c.roundRect(-13,-30,26,36,6)};
+ const ink='#2a1c10';body();c.fillStyle=G2(-13,0,13,0,[0,'#b9d2c4aa'],[.35,'#f2fbf4aa'],[1,'#a9c6b8bb']);c.fill();
+ if(fam){c.save();body();c.clip();c.fillStyle=G2(0,-25,0,6,[0,'#e9ee9a'],[1,'#a9ba3c']);c.fillRect(-14,-24,28,32);c.translate(-1,-3);drawFighter(c,{fam,mood:o.mood||'ko',k:SPR.mip[fam]?.7:.8,t:o.t||0,tint:o.tint});c.translate(1,3);c.fillStyle='#c0cf4a4d';c.fillRect(-14,-24,28,32);c.fillStyle='#f6f9bd';c.fillRect(-14,-25,28,1.4);c.restore()}
+ body();c.lineWidth=2;c.strokeStyle=ink;c.stroke();c.globalAlpha=.8;c.fillStyle='#fff';c.beginPath();c.roundRect(-10.4,-25,2.6,17,1.3);c.fill();c.beginPath();c.roundRect(-10.4,-6,2.6,4,1.3);c.fill();c.globalAlpha=.35;c.beginPath();c.roundRect(8.6,-24,1.8,24,1);c.fill();c.globalAlpha=1;
+ if(o.open){c.beginPath();c.roundRect(-12,-33.5,24,4.5,2);c.fillStyle='#e4f1ea';c.fill();c.lineWidth=2;c.stroke();c.restore();return}
+ const L=o.lid||'#d23424';c.beginPath();c.roundRect(-14,-37,28,8,2.4);c.fillStyle=L;c.fill();c.fillStyle=G2(0,-37,0,-29,[0,'#ffffff80'],[.4,'#ffffff00'],[1,'#00000066']);c.fill();for(let i=-11;i<13;i+=3.6)ln(c,'#0000003d',1,i,-35,i,-31);c.beginPath();c.roundRect(-14,-37,28,8,2.4);c.lineWidth=2;c.strokeStyle=ink;c.stroke();c.restore()}
 /* Objets solides posés sur le terrain, base à y=0 */
 const PROPS={
  printemps:[c=>{sh(c,'#c8643a',poly(-26,-46,26,-46,19,0,-19,0),3);sh(c,'#dd7d4d',rr(-31,-58,62,15,3),3);for(const a of[-.7,-.2,.35,.8]){c.save();c.translate(a*18,-56);c.rotate(a);sh(c,'#5da637',el(0,-17,7,18),2.4);c.restore()}},

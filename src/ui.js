@@ -10,16 +10,17 @@ function resize(){const r=cv.getBoundingClientRect();VW=max(200,r.width);VH=max(
 /* ----- Écrans ----- */
 function go(s){scr=s;$('home').hidden=s!=='home';$('panel').hidden=['home','game'].includes(s);$('hud').hidden=s!=='game';$('modal').hidden=true;$('sheet').hidden=true;$('panel').scrollTop=0;if(s==='home'){const m=!matchGet();$('res').hidden=m;$('car').style.gridColumn=m?'':'span 3'}
  if(s!=='game'){G=null;volumes();if(AC)windG.gain.setTargetAtTime(0,AC.currentTime,.2);if(canTalk)try{speechSynthesis.cancel()}catch(e){}}
- const I=$('in'),bg={career:null,shop:'#e9a21a',team:'#5fa8b8',quick:'#ee7a4a',duo:'#d94f6b',opts:'#7f8fce'}[s];
- if(s==='career'){$('panel').style.setProperty('--bg',THEME[SEASONS[tab].id].hill[1]);I.innerHTML=career()}
+ const I=$('in'),bg={career:null,shop:'#b8791f',team:'#3f7f86',quick:'#b5522c',duo:'#9c3a4a',opts:'#4d6b8a'}[s];
+ if(s==='career'){$('panel').style.setProperty('--bg',['#5f8a3a','#c08a35','#96502a','#5577a3'][tab]);I.innerHTML=career()}
  else if(bg){$('panel').style.setProperty('--bg',bg);I.innerHTML={shop,team:teamS,quick:()=>quickS(0),duo:()=>quickS(1),opts}[s]()}
  fill(I)}
 const bar=(t,coin=0,back='home')=>`<div class="bar"><button data-go="${back}">Retour</button><h2>${t}</h2>${coin?`<span class="coin" aria-label="${S.pep} pépins">${S.pep}</span>`:''}</div>`;
 function fill(root){root.querySelectorAll('[data-ic]').forEach(e=>e.replaceWith(icon(e.dataset.ic,56)));
  root.querySelectorAll('canvas[data-jar]').forEach(e=>{const[f,st,l]=e.dataset.jar.split('|');const c=e.getContext('2d');c.scale(2,2);c.translate(55,112);c.scale(2.5,2.5);drawJarBig(c,f,st,+l)});
+ root.querySelectorAll('canvas[data-face]').forEach(e=>{const c=e.getContext('2d'),f=e.dataset.face;c.translate(48,f==='tomate'||f==='radis'?122:138);drawFighter(c,{fam:f,k:4})});
  root.querySelectorAll('canvas[data-hero]').forEach(e=>{const[f,h,m]=e.dataset.hero.split('|');const c=e.getContext('2d');c.scale(2,2);c.translate(75,106);drawFighter(c,{fam:f,hat:h,mood:m,k:2.7})})}
-function drawJarBig(c,f,st,boss){c.translate(0,-7);const o={tint:boss&&f==='radis',lid:boss?'#f5b81c':'#e8402c'};if(st==='win')drawJar(c,f,1.05,o);else if(st==='open'){c.save();c.beginPath();c.roundRect(-13.6,-31,27.3,38,5);c.fillStyle='#ffffff66';c.fill();c.translate(0,1);drawFighter(c,{fam:f,tint:o.tint,k:.85*(boss?1.08:1)});c.restore();drawJar(c,null,1.05,{open:1});}
- else{drawJar(c,null,1.05,{lid:'#8c9790'});c.fillStyle=INK+'b0';c.beginPath();c.roundRect(-6,-16,12,10,2);c.fill();c.beginPath();c.arc(0,-17,4,PI,0);c.lineWidth=2.4;c.strokeStyle=INK+'b0';c.stroke()}}
+function drawJarBig(c,f,st,boss){c.translate(0,-7);const o={tint:boss&&f==='radis',lid:boss?'#eaa91a':'#d23424'};if(st==='win')drawJar(c,f,1.05,o);else if(st==='open'){c.save();c.beginPath();c.roundRect(-13.6,-31,27.3,38,5);c.fillStyle='#ffffff66';c.fill();c.translate(0,1);drawFighter(c,{fam:f,tint:o.tint,k:.85*(boss?1.08:1)});c.restore();drawJar(c,null,1.05,{open:1});}
+ else{drawJar(c,null,1.05,{lid:'#8b8f86'});c.fillStyle=INK+'b0';c.beginPath();c.roundRect(-6,-16,12,10,2);c.fill();c.beginPath();c.arc(0,-17,4,PI,0);c.lineWidth=2.4;c.strokeStyle=INK+'b0';c.stroke()}}
 function career(){const s=tab,Se=SEASONS[s];if(sel===null||!unlocked(s,sel)){sel=0;for(let l=0;l<5;l++)if(unlocked(s,l))sel=l}
  const jar=l=>{const w=S.win[s+'-'+l]||0,u=unlocked(s,l);return`<button class="jar ${sel===l&&u?'on':''}" data-lv="${l}" ${u?'':'disabled'} aria-label="${esc(Se.lv[l].n)}${u?'':', verrouillé'}"><canvas width="220" height="250" data-jar="${Se.fam}|${w?'win':u?'open':'no'}|${l===4?1:0}"></canvas></button>`};
  const L=Se.lv[sel],w=S.win[s+'-'+sel]||0,ok=unlocked(s,sel);
@@ -39,7 +40,7 @@ function teamS(){return bar('Mon équipe',1)+`<div class="card"><div style="text
  <span class="lab">Couvre-chef</span><div class="row">${HATS.map(h=>`<button data-buy="hat:${h.id}" class="${S.hat===h.id?'on':''}" ${!S.hats.includes(h.id)&&S.pep<h.pr?'disabled':''}>${h.n}${S.hats.includes(h.id)?'':' : '+h.pr}</button>`).join('')}</div></div>`}
 function quickS(duo){const o=(k,l)=>`<div class="row">${l.map(([v,n])=>`<button data-q="${k}:${v}" class="${String(quick[k])===String(v)?'on':''}">${n}</button>`).join('')}</div>`;
  return bar(duo?'2 joueurs':'Partie rapide')+`<div class="card">${duo?'<p>Vous jouez chacun votre tour, en vous passant le téléphone. Toutes les armes sont disponibles.</p>':'<p>Un match hors carrière, avec toutes les armes.</p>'}
- <span class="lab">${duo?'Joueur 2':'Adversaires'}</span>${o('fam',['radis','tomate','champignon','oignon','olive'].map(f=>[f,FAM[f].n]))}
+ <span class="lab">${duo?'Joueur 2':'Adversaires'}</span>${o('fam',['radis','tomate','champignon','oignon','olive'].map(f=>[f,`<canvas width="102" height="102" data-face="${f}"></canvas>${FAM[f].n}`]))}
  <span class="lab">Décor</span>${o('sid',SEASONS.map(s=>[s.id,s.n]))}<span class="lab">Terrain</span>${o('shape',[['hasard','Au hasard'],['collines','Collines'],['canyon','Canyon'],['plateau','Plateau'],['pic','Pic'],['iles','Îles'],['cave','Cave']])}
  <span class="lab">Combattants par équipe</span>${o('nb',[[2,'2'],[3,'3'],[4,'4'],[5,'5']])}<span class="lab">Points de vie</span>${o('hp',[[60,'60'],[100,'100'],[150,'150']])}${duo?'':`<span class="lab">Niveau</span>${o('ai',[[1,'Facile'],[2,'Normal'],[4,'Difficile'],[5,'Coriace']])}`}
  <button class="big go" style="width:100%" data-quick="${duo}">Jouer</button></div>`}
@@ -129,7 +130,7 @@ function canvasInput(){cv.addEventListener('pointerdown',e=>{audioOn();try{cv.se
 function homePos(){const land=VW>VH&&VH<=560;return land?{x:VW*.24,y:VH*.93,k:VH/84,land}:{x:VW*.5,y:VH*(VH<700?.6:.635),k:min(VW/62,VH/88),land}}
 function homeTap(x,y){if(scr!=='home')return;const p=homePos();if(abs(x-p.x)<p.k*26&&y<p.y+20&&y>p.y-p.k*48){hero.s=pick([...SAY.poke,...SAY.start,...SAY.idle,...FAM.cornichon.start]);hero.st=0;hero.talk=70;hero.sq=1;sfx.squeak(1);speak(hero.s,'cornichon')}}
 function drawHome(){mt++;const c=cx,sid=SEASONS[curSeason()].id,T=THEME[sid];c.setTransform(DPR,0,0,DPR,0,0);drawSky(c,VW,VH,sid,mt*.25,60,1,mt);const p=homePos(),gy=p.y;
- const F=SEASONS[curSeason()].fam;const pk=(x,f,k,face,ph)=>{const u=max(0,sin(mt*.021+ph));c.save();c.translate(x,gy+p.k*13-u*p.k*k*17);drawFighter(c,{fam:f,k:p.k*k,face,t:mt,talk:u>.93,look:.3});c.restore()};
+ const F=SEASONS[curSeason()].fam;const pk=(x,f,k,face,ph)=>{const u=max(0,sin(mt*.021+ph));c.save();c.translate(x,gy+p.k*(SPR.mip[f]?6:13)-u*p.k*k*(SPR.mip[f]?9:17));drawFighter(c,{fam:f,k:p.k*k,face,t:mt,talk:u>.93,look:.3});c.restore()};
  const sp=p.land?p.k*24:min(VW*.38,p.k*26);pk(p.x-sp,F,.52,1,0);pk(p.x+sp,F,.52,-1,2.4);
  c.beginPath();c.moveTo(-9,VH+9);c.lineTo(-9,gy+8);const w=p.land?VW*.55:VW;for(let x=0;x<=w+20;x+=10)c.lineTo(x,gy+sin(x*.02)*7+(p.land?max(0,x-w*.72)**1.6*.05:0));c.lineTo(w+20,VH+9);c.closePath();c.fillStyle=T.dirt;if(TEX[sid]){const f=c.createPattern(TEX[sid],'repeat');f.setTransform(new DOMMatrix().scale(.5));c.fillStyle=f}c.fill();c.lineWidth=20;c.strokeStyle=T.top2;c.stroke();c.lineWidth=13;c.strokeStyle=T.top1;c.stroke();
  c.save();c.beginPath();c.rect(0,gy+26,p.land?0:VW,VH);c.clip();for(let i=0;i<(TEX[sid]?0:9);i++){c.fillStyle=i%2?T.dirt2:T.spot;c.beginPath();c.ellipse((i*97+40)%VW,gy+60+(i*67)%max(80,VH-gy),16,9,i,0,7);c.fill()}c.restore();

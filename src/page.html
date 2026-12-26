@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>La guerre des cornichons</title>
+@@HEAD@@
+<meta name="claude:search" content="Jeu d'artillerie au tour par tour en français, dans l'esprit de Worms : des cornichons affrontent radis, tomates, champignons et oignons sur un terrain destructible. On vise, on dose la puissance, on compense le vent. Carrière en quatre saisons, vingt armes, boutique, partie rapide contre l'ordinateur et mode deux joueurs sur le même téléphone. Style dessin animé.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+@font-face{font-family:Chango;src:url(data:font/woff2;base64,@@CHANGO@@) format('woff2')}
+@font-face{font-family:Grandstander;font-weight:100 900;src:url(data:font/woff2;base64,@@GRAND@@) format('woff2')}
+:root{color-scheme:light;--ink:#1c2a14;--pick:#6fae35;--pick2:#4a8424;--mou:#f5b81c;--red:#e8402c;--jus:#eef5cf;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#6cc6ee;color:var(--ink);font:600 16px/1.35 Grandstander,'Marker Felt',sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:2.5px solid var(--ink);border-radius:14px;background:#fff;min-height:46px;padding:8px 14px;box-shadow:0 4px 0 var(--ink);font-weight:800;touch-action:manipulation}
+button:active,button.on:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.big{background:var(--mou);font:400 19px/1.1 Chango,'Marker Felt',sans-serif;min-height:58px}
+button.go{background:var(--pick);color:#fff;-webkit-text-stroke:0}
+button[disabled]{opacity:.5;box-shadow:0 2px 0 var(--ink)}
+h1,h2,h3{font-family:Chango,'Marker Felt',sans-serif;font-weight:400;margin:0;line-height:1.05}
+[hidden]{display:none!important}
+.scr{position:fixed;inset:0;padding:calc(12px + var(--sat)) calc(16px + var(--sar)) calc(14px + var(--sab)) calc(16px + var(--sal));display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.bar{display:flex;align-items:center;gap:12px;flex:none;margin-bottom:12px}.bar h2{font-size:25px;flex:1}.bar button{padding:6px 12px}
+.coin{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:20px;padding:6px 13px 5px;font-weight:800;white-space:nowrap}.coin::before{content:'';width:11px;height:15px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:#ffe9a6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="Terrain de jeu"></canvas>
+<style>
+#home{justify-content:space-between;pointer-events:none;overflow:hidden}#home>*{pointer-events:auto}
+#home h1{font-size:clamp(38px,11.5vw,66px);color:#fff;text-align:center;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;pointer-events:none;line-height:.95;margin-top:clamp(18px,5vh,60px);transform:rotate(-3deg)}
+#home h1 small{display:block;font-size:.5em;color:#ffe27a;-webkit-text-stroke:7px var(--ink);margin-bottom:.12em}
+.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:100%;max-width:460px;margin:0 auto}.menu button{grid-column:span 3;padding:8px 6px}.menu .big{grid-column:span 6}.menu .mid{font:400 15px/1.1 Chango,sans-serif;min-height:52px;background:#fff}.menu .sm{grid-column:span 2;font-size:14.5px}
+@media(orientation:landscape) and (max-height:560px){#home{flex-direction:row;align-items:center;justify-content:space-between;gap:20px}#home h1{font-size:clamp(34px,6.4vw,60px);margin:0 0 34vh;flex:1}.menu{flex:none;width:min(400px,48%);margin:0;gap:9px}.menu .big{min-height:50px}}
+</style>
+<section class="scr" id="home"><h1><small>La guerre des</small>Cornichons</h1>
+<div class="menu"><button class="big go" id="car" data-go="career">Carrière</button><button class="big" id="res" style="grid-column:span 3" hidden>Reprendre</button><button class="mid" data-go="quick">Partie rapide</button><button class="mid" data-go="duo">2 joueurs</button><button class="sm" data-go="shop">Épicerie</button><button class="sm" data-go="team">Mon équipe</button><button class="sm" data-go="opts">Réglages</button></div></section>
+<style>
+#panel{background:var(--bg,#6fae35)}#panel>.in{width:100%;max-width:760px;margin:0 auto;flex:1;display:flex;flex-direction:column}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.tabs button{padding:6px 2px;font-size:14px}.tabs .on{background:var(--mou)}
+.shelf{display:flex;justify-content:center;gap:4px;border-bottom:15px solid #8a5230;box-shadow:0 5px 0 var(--ink),0 -0px 0;padding:0 6px;margin-bottom:26px;position:relative}
+.jar{background:none;border:0;box-shadow:none;padding:0;width:33%;max-width:150px;text-align:center;position:relative;display:block}.jar:active{box-shadow:none}.jar canvas{width:100%;display:block;margin-bottom:-2px}.jar.on canvas{animation:wob 1.1s ease-in-out infinite;transform-origin:50% 100%}@keyframes wob{50%{transform:rotate(3deg) scale(1.04)}}.jar[disabled]{opacity:1;box-shadow:none}
+.card{background:var(--jus);border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 var(--ink)}.card h3{font-size:20px}.card p{margin:6px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.tags span{background:var(--ink);color:#fff;border-radius:8px;padding:3px 9px 2px;font-size:14px}
+.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));padding-bottom:20px}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--jus);border:2.5px solid var(--ink);border-radius:16px;padding:9px 11px}.it b{display:block;font-size:16px;line-height:1.15}.it p{margin:2px 0 0;font-size:14px;line-height:1.25}.it canvas{width:54px;height:54px}.it button{padding:6px 11px;background:var(--mou);white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}.row button{flex:1 1 auto;padding:6px 12px;min-height:44px}.row .on{background:var(--pick);color:#fff}
+label,.lab{font-weight:800;display:block}input[type=text]{width:100%;border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:9px 12px;font-size:16px;margin:4px 0 10px;-webkit-user-select:text;user-select:text}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.how{margin:0;padding-left:20px}.how li{margin:5px 0}
+</style>
+<section class="scr" id="panel" hidden><div class="in" id="in"></div></section>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none}#hud button,#hud .tap{pointer-events:auto;touch-action:none}
+#top{position:absolute;left:calc(10px + var(--sal));right:calc(10px + var(--sar));top:calc(8px + var(--sat));display:grid;grid-template-columns:46px minmax(0,1fr) 58px 92px;gap:8px;align-items:start}
+#pause{padding:0;min-height:44px;width:44px;border-radius:13px;display:grid;place-items:center}#pause i{width:14px;height:16px;border:solid var(--ink);border-width:0 5px}
+#bars{display:grid;gap:4px}.tb{height:20px;border:2px solid var(--ink);border-radius:7px;background:#ffffffa8;position:relative;overflow:hidden;font-size:13px;line-height:18px;font-weight:800;color:#fff}.tb i{position:absolute;inset:0;transform-origin:0 0;transition:transform .5s}.tb span{position:absolute;inset:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 3px var(--ink),0 1px 2px var(--ink),0 0 2px var(--ink)}
+#time{background:var(--ink);color:#fff;border-radius:13px;font:400 23px/44px Chango,sans-serif;text-align:center;height:44px}#time.hot{background:var(--red)}
+#wind{height:44px;border:2.5px solid var(--ink);border-radius:13px;background:#ffffffe0;position:relative;overflow:hidden;font-size:13px;line-height:1;text-align:center;padding-top:5px}#wind canvas{position:absolute;left:0;right:0;bottom:3px;width:100%;height:18px}
+#pad{position:absolute;left:calc(12px + var(--sal));bottom:calc(12px + var(--sab));display:grid;grid-template:repeat(3,52px)/repeat(3,54px);gap:3px}
+#pad button,#act button{padding:0;display:grid;place-items:center;background:#ffffffe6;min-height:0}#pad svg{width:26px;height:26px;fill:var(--ink)}#pad .u{grid-area:1/2}#pad .l{grid-area:2/1}#pad .r{grid-area:2/3}#pad .d{grid-area:3/2}
+#act{position:absolute;right:calc(12px + var(--sar));bottom:calc(12px + var(--sab));display:grid;grid-template-columns:64px 104px;gap:10px;align-items:end}
+#fire{grid-row:span 2;height:104px;border-radius:50%;background:var(--red)!important;color:#fff;font:400 23px Chango,sans-serif;border-width:3px;box-shadow:0 6px 0 var(--ink)}#fire.mou{background:var(--pick)!important;font-size:19px}
+#jump{height:52px;font-size:15px}#arm{grid-column:1/3;height:56px;display:flex!important;align-items:center;gap:6px;padding:0 10px 0 4px!important;font-size:14.5px;line-height:1.05;text-align:left}#arm canvas{width:46px;height:46px;flex:none}#arm span{flex:1}
+#fuse{height:40px;font-size:15px;background:var(--mou)!important}
+#toast{position:absolute;left:50%;top:calc(76px + var(--sat));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:9px 15px 8px;width:max-content;max-width:min(420px,88vw);text-align:center;transition:opacity .25s;opacity:0}#toast.on{opacity:1}
+#ban{position:absolute;left:0;right:0;top:17%;text-align:center;font:400 clamp(24px,7vw,44px)/1.05 Chango,sans-serif;color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;opacity:0;padding:0 14px}#ban.on{animation:ban 1.15s}@keyframes ban{0%{opacity:0;transform:scale(.5) rotate(-5deg)}14%,80%{opacity:1;transform:rotate(-2deg)}100%{opacity:0}}
+#hud.wait #pad,#hud.wait #act{opacity:0;pointer-events:none}#hud.wait button:not(#pause){pointer-events:none}#pad,#act{transition:opacity .2s}
+@media(orientation:landscape) and (max-height:560px){#top{grid-template-columns:46px minmax(0,300px) 58px 100px;justify-content:space-between}#pad{grid-template:repeat(2,52px)/repeat(3,56px)}#pad .u{grid-area:1/2}#pad .d{grid-area:2/2}#pad .l{grid-area:2/1}#pad .r{grid-area:2/3}#toast{top:calc(62px + var(--sat))}}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:78%;background:var(--pick);border:3px solid var(--ink);border-width:3px 0 0;border-radius:22px 22px 0 0;padding:12px calc(12px + var(--sar)) calc(14px + var(--sab)) calc(12px + var(--sal));display:flex;flex-direction:column}
+#sheet .bar{margin-bottom:8px;color:#fff}#sheet .bar h2{font-size:20px}#sheet .bar button{color:var(--ink)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;overflow-y:auto;padding:2px 2px 6px}#grid button{padding:3px 2px 5px;font-size:13px;line-height:1.05;position:relative;box-shadow:0 3px 0 var(--ink);min-height:92px;display:flex;flex-direction:column;align-items:center;background:var(--jus)}#grid canvas{width:50px;height:50px}#grid .on{background:var(--mou)}#grid i{position:absolute;right:3px;top:3px;background:var(--ink);color:#fff;border-radius:8px;font-style:normal;min-width:21px;padding:3px 5px 1px}
+#modal{position:fixed;inset:0;display:grid;place-items:center;background:#1c2a1499;padding:16px;overflow-y:auto}#modal .card{width:min(430px,100%);text-align:center;padding:20px 18px}#modal h2{font-size:29px;margin-bottom:6px}#modal canvas{width:150px;height:150px}#modal .col{display:grid;gap:11px;margin-top:14px}
+.st{display:flex;justify-content:center;gap:5px;margin:4px 0}.st svg{width:38px;height:38px;fill:#fff;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}.st .y{fill:var(--mou)}
+</style>
+<div id="hud" class="wait" hidden>
+<div id="top"><button id="pause" aria-label="Pause"><i></i></button><div id="bars"></div><div id="time">45</div><div id="wind"><span>Vent</span><canvas width="184" height="36"></canvas></div></div>
+<div id="ban"></div><div id="toast" role="status"></div>
+<div id="pad"><button class="u" data-k="u" aria-label="Viser plus haut"><svg viewBox="0 0 24 24"><path d="M12 4l9 14H3z"/></svg></button><button class="l" data-k="l" aria-label="Aller à gauche"><svg viewBox="0 0 24 24"><path d="M4 12l14-9v18z"/></svg></button><button class="r" data-k="r" aria-label="Aller à droite"><svg viewBox="0 0 24 24"><path d="M20 12L6 3v18z"/></svg></button><button class="d" data-k="d" aria-label="Viser plus bas"><svg viewBox="0 0 24 24"><path d="M12 20L3 6h18z"/></svg></button></div>
+<div id="act"><button id="arm"></button><button id="fuse"></button><button id="fire">Feu</button><button id="jump" data-k="j">Saut</button></div>
+</div>
+<div id="sheet" hidden><div class="bar"><h2>Le garde-manger</h2><button id="shx">Fermer</button></div><div id="grid"></div></div>
+<div id="modal" hidden></div>
+<script>
+@@JS@@
+</script></body></html>

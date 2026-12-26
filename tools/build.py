@@ -10,7 +10,7 @@ for k,v in ({'ITEMS_JSON':open('src/assets/items.json').read(),'ITEMS':b('items.
 SITE='''<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<meta name="apple-mobile-web-app-title" content="Cornichons">
+<meta name="apple-mobile-web-app-title" content="Pickle Warz">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f5b81c">'''

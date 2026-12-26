@@ -39,3 +39,5 @@ input[type=text]{border:2px solid #8a6a34;border-radius:7px;background:#fffaf0;b
 .tabs button,.bar button,#pause,#time{border-image-source:var(--boisnu)}.tabs .on,.it button,#act #fuse{border-image-source:var(--moutardenu)}.coin,.row button,#wind,#act #jump{border-image-source:var(--clairnu)}.row .on{border-image-source:var(--vertnu)}
 .bar h2{font-size:clamp(19px,5.9vw,25px);white-space:nowrap}
 #hud button{filter:none}
+#home h1{font-size:min(21vw,12.2vh,112px);line-height:.86;-webkit-text-stroke-width:12px}#home h1 small{font-size:.72em;margin:0 .5em .02em 0;-webkit-text-stroke-width:11px}
+@media(orientation:landscape) and (max-height:560px){#home h1{font-size:14vh;margin-bottom:62vh;-webkit-text-stroke-width:9px}#home h1 small{-webkit-text-stroke-width:8px}}

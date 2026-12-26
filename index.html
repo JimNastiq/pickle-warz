@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<title>La guerre des cornichons</title>
+<title>Pickle Warz</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<meta name="apple-mobile-web-app-title" content="Cornichons">
+<meta name="apple-mobile-web-app-title" content="Pickle Warz">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f5b81c">
@@ -40,7 +40,7 @@ h1,h2,h3{font-family:Chango,'Marker Felt',sans-serif;font-weight:400;margin:0;li
 .menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:100%;max-width:460px;margin:0 auto}.menu button{grid-column:span 3;padding:8px 6px}.menu .big{grid-column:span 6}.menu .mid{font:400 15px/1.1 Chango,sans-serif;min-height:52px;background:#fff}.menu .sm{grid-column:span 2;font-size:14.5px}
 @media(orientation:landscape) and (max-height:560px){#home{flex-direction:row;align-items:center;justify-content:space-between;gap:20px}#home h1{font-size:clamp(34px,6.4vw,60px);margin:0 0 34vh;flex:1}.menu{flex:none;width:min(400px,48%);margin:0;gap:9px}.menu .big{min-height:50px}}
 </style>
-<section class="scr" id="home"><h1><small>La guerre des</small>Cornichons</h1>
+<section class="scr" id="home"><h1><small>Pickle</small>Warz</h1>
 <div class="menu"><button class="big go" id="car" data-go="career">Carrière</button><button class="big" id="res" style="grid-column:span 3" hidden>Reprendre</button><button class="mid" data-go="quick">Partie rapide</button><button class="mid" data-go="duo">2 joueurs</button><button class="sm" data-go="shop">Épicerie</button><button class="sm" data-go="team">Mon équipe</button><button class="sm" data-go="opts">Réglages</button></div></section>
 <style>
 #panel{background:var(--bg,#6fae35)}#panel>.in{width:100%;max-width:760px;margin:0 auto;flex:1;display:flex;flex-direction:column}
@@ -130,6 +130,8 @@ input[type=text]{border:2px solid #8a6a34;border-radius:7px;background:#fffaf0;b
 .tabs button,.bar button,#pause,#time{border-image-source:var(--boisnu)}.tabs .on,.it button,#act #fuse{border-image-source:var(--moutardenu)}.coin,.row button,#wind,#act #jump{border-image-source:var(--clairnu)}.row .on{border-image-source:var(--vertnu)}
 .bar h2{font-size:clamp(19px,5.9vw,25px);white-space:nowrap}
 #hud button{filter:none}
+#home h1{font-size:min(21vw,12.2vh,112px);line-height:.86;-webkit-text-stroke-width:12px}#home h1 small{font-size:.72em;margin:0 .5em .02em 0;-webkit-text-stroke-width:11px}
+@media(orientation:landscape) and (max-height:560px){#home h1{font-size:14vh;margin-bottom:62vh;-webkit-text-stroke-width:9px}#home h1 small{-webkit-text-stroke-width:8px}}
 </style>
 <script>
 /* ---------- Données du jeu ---------- */

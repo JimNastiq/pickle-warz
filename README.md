@@ -1,4 +1,4 @@
-# La guerre des cornichons
+# Pickle Warz
 
 Jeu d'artillerie au tour par tour, dans l'esprit de Worms, avec des cornichons. Il se joue dans le navigateur, sur téléphone ou sur ordinateur, et fonctionne hors ligne une fois installé.
 

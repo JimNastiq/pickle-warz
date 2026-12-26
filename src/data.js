@@ -84,9 +84,9 @@ const SEASONS=[
 const MODN={colis:'Colis à chaque tour',oursins:'Oursins partout',maree:'Le vinaigre monte',lune:'Gravité légère',tempete:'Vent violent',glace:'Sol glissant'};
 const THEME={
  printemps:{sky:['#6cc6ee','#e6f7c4'],hill:['#b4dd96','#86c46c'],dirt:'#7d5230',dirt2:'#54361f',spot:'#9b6b40',top1:'#8fb83c',top2:'#5b7d24',sun:'#fff6c0',tree:'boule'},
- ete:{sky:['#2aaee6','#ffe9a8'],hill:['#f8dc98','#efc068'],dirt:'#dca052',dirt2:'#bd7d34',spot:'#eebb72',top1:'#ffe7a6',top2:'#f0c25e',sun:'#fffbe0',tree:'parasol'},
+ ete:{sky:['#2aaee6','#ffe9a8'],hill:['#f8dc98','#efc068'],dirt:'#e2b96c',dirt2:'#b98238',spot:'#f0d090',top1:'#fff0bd',top2:'#c98d3c',sun:'#fffbe0',tree:'parasol'},
  automne:{sky:['#f0884a','#ffe2a2'],hill:['#dd8a4c','#b9602f'],dirt:'#6b3f2c',dirt2:'#4e2a1d',spot:'#87543c',top1:'#e79530',top2:'#b8611c',sun:'#fff0b8',tree:'champi'},
- hiver:{sky:['#5f86cf','#e4eefb'],hill:['#c4d6f0','#9cb8e0'],dirt:'#5c6d92',dirt2:'#445375',spot:'#7587ad',top1:'#ffffff',top2:'#c9dcf6',sun:'#ffffff',tree:'sapin'}
+ hiver:{sky:['#5f86cf','#e4eefb'],hill:['#c4d6f0','#9cb8e0'],dirt:'#4d5866',dirt2:'#333c4a',spot:'#7f97ab',top1:'#ffffff',top2:'#c9dcf6',sun:'#ffffff',tree:'sapin'}
 };
 const NAMES={
  cornichon:['Jean-Cornichon','Kévin Croquant','Aigrette','Malossol'],

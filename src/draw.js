@@ -114,6 +114,9 @@ const PROPS={
  hiver:[c=>{sh(c,'#fff',el(0,-20,27,22),3);sh(c,'#fff',el(0,-54,18,17),3);sh(c,'#f08a24',poly(4,-56,24,-51,4,-49),2);sh(c,INK,el(-5,-60,2.6),0);sh(c,INK,el(5,-60,2.6),0);sh(c,'#27437e',rr(-14,-84,28,17,2),3);ln(c,INK,5,-21,-68,21,-68);sh(c,'#e8402c',rr(-17,-42,34,8,3),2.4)},
   c=>{sh(c,'#c9402a',c=>{c.moveTo(-34,-40);c.quadraticCurveTo(-34,-6,-12,-6);c.lineTo(12,-6);c.quadraticCurveTo(34,-6,34,-40)},3);ln(c,INK,8,-18,-3,18,-3);sh(c,'#ffd34a',el(0,-40,34,9),3);ln(c,INK,8,34,-30,54,-42);ln(c,'#c9402a',4,34,-30,53,-42)}]
 };
+/* Les mêmes, peints : [x0, y0, x1, bas, hauteur solide, hauteur en jeu] dans art/objets.png */
+{const B={printemps:[[55,54,282,330,276,84],[361,82,648,327,245,68]],ete:[[700,58,980,328,270,112],[1052,36,1300,349,264,72]],automne:[[41,434,295,705,271,98],[363,479,645,704,225,58]],hiver:[[734,415,946,718,303,92],[1040,440,1313,702,250,70]]};
+loadImg('@@OBJETS@@',im=>{for(const s in B)PROPS[s]=B[s].map(([x0,y0,x1,y1,h,H1])=>c=>{const k=H1/h,w=x1-x0;c.imageSmoothingQuality='high';c.drawImage(im,x0,y0,w,y1-y0,-w*k/2,-(y1-y0)*k+3,w*k,(y1-y0)*k)})})}
 /* Décor de fond */
 function drawTree(c,kind,x,y,s,col,col2){c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=col;
  if(kind==='boule'){c.fillStyle=col2;c.fillRect(-3,-30,6,34);c.fillStyle=col;c.beginPath();c.arc(0,-44,20,0,7);c.arc(-13,-34,13,0,7);c.arc(14,-33,14,0,7);c.fill()}
